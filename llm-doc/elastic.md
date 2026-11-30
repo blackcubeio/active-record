@@ -61,7 +61,7 @@ Measured: `{"sku":"A9","price":9,"legacy":1}` stays as is on a save that changes
 | Schema | Rules |
 |---|---|
 | in `required` | `Required`; otherwise every rule has `skipOnEmpty` |
-| `string` | `StringValue`, or `Email` (`email`), `Email(enableIdn)` (`idn-email`), `Url` (`uri`, `url`), `Ip` (`ipv4`, `ipv6`); + `Length` (`minLength`/`maxLength`); + `Regex` (`pattern`) |
+| `string` | `StringValue`, or `Email` (`email`), `Email(enableIdn)` (`idn-email`), `Url` (`uri`, `url`), `Ip` (`ipv4`, `ipv6`); + `Length` (`minLength`/`maxLength`, `exactly` when both are equal); + `Regex` (`pattern`) |
 | `integer` / `number` | `Integer` / `Number` (`minimum`, `maximum`) |
 | `boolean` | `BooleanValue` |
 | `enum` | `In` |

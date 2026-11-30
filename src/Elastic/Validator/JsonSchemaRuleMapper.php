@@ -108,7 +108,9 @@ class JsonSchemaRuleMapper
 
         $min = $property->minLength ?? null;
         $max = $property->maxLength ?? null;
-        if ($min !== null || $max !== null) {
+        if ($min !== null && $min === $max) {
+            $rules[] = new Length(exactly: $min, skipOnEmpty: $skipOnEmpty);
+        } elseif ($min !== null || $max !== null) {
             $rules[] = new Length(min: $min, max: $max, skipOnEmpty: $skipOnEmpty);
         }
 

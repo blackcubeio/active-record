@@ -714,6 +714,58 @@ class JsonSchemaRuleMapperCest
         $I->assertFalse($result->isValid());
     }
 
+    public function testEqualMinAndMaxLengthGeneratesExactLengthRule(ElasticValidatorTester $I): void
+    {
+        $this->ensureTestData();
+
+        $I->wantTo('verify that equal minLength and maxLength generate an exact Length rule');
+
+        $schema = Schema::import(json_decode('{"type": "object", "properties": {"zip": {"type": "string", "minLength": 5, "maxLength": 5}}}'));
+        $rules = $this->mapper->map('zip', $schema->getProperties()['zip'], []);
+
+        $hasLengthRule = false;
+        foreach ($rules as $rule) {
+            if ($rule instanceof Length) {
+                $hasLengthRule = true;
+                $I->assertEquals(5, $rule->getExactly());
+                $I->assertNull($rule->getMin());
+                $I->assertNull($rule->getMax());
+                break;
+            }
+        }
+        $I->assertTrue($hasLengthRule);
+    }
+
+    public function testExactLengthValidationPasses(ElasticValidatorTester $I): void
+    {
+        $this->ensureTestData();
+
+        $I->wantTo('verify exact length validation passes with the exact length');
+
+        $schema = Schema::import(json_decode('{"type": "object", "properties": {"zip": {"type": "string", "minLength": 5, "maxLength": 5}}}'));
+        $rules = ['zip' => $this->mapper->map('zip', $schema->getProperties()['zip'], [])];
+
+        $validator = new Validator();
+        $result = $validator->validate(['zip' => '75001'], $rules);
+
+        $I->assertTrue($result->isValid());
+    }
+
+    public function testExactLengthValidationFails(ElasticValidatorTester $I): void
+    {
+        $this->ensureTestData();
+
+        $I->wantTo('verify exact length validation fails with another length');
+
+        $schema = Schema::import(json_decode('{"type": "object", "properties": {"zip": {"type": "string", "minLength": 5, "maxLength": 5}}}'));
+        $rules = ['zip' => $this->mapper->map('zip', $schema->getProperties()['zip'], [])];
+
+        $validator = new Validator();
+
+        $I->assertFalse($validator->validate(['zip' => '7500'], $rules)->isValid());
+        $I->assertFalse($validator->validate(['zip' => '750011'], $rules)->isValid());
+    }
+
 
     public function testPatternGeneratesRegexRule(ElasticValidatorTester $I): void
     {
