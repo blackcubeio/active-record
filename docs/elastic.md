@@ -47,6 +47,11 @@ class Article extends ActiveRecord implements ElasticInterface
         return '{{%articles}}';
     }
 
+    public function getId(): ?int
+    {
+        return $this->id ?? null;
+    }
+
     // Customize column names (optional):
     // public function elasticColumn(): string { return '_data'; }
     // public function elasticSchemaColumn(): string { return 'schemaId'; }
@@ -123,6 +128,8 @@ $articles = Article::query()
     ->each();
 ```
 
+The conversion is done by `BaseElasticQueryTrait`: the model must override `query()` to return its elastic query class (`ArticleQuery` above); the default `ActiveRecord::query()` returns a plain `ActiveQuery`, which does not convert.
+
 `JSON_VALUE()` returns text. A comparison with a number (`['>', 'rating', 3]`) compares numerically, but `orderBy()` on a virtual column sorts as text: `10` comes before `9`.
 
 ### Validation
@@ -147,7 +154,7 @@ $article->getPropertyHint('author');       // From JSON Schema 'description' fie
 $article->getPropertyPlaceholder('author'); // From JSON Schema 'placeholder' field
 ```
 
-Priority: model method > elastic schema > generated from property name.
+Priority: model method > elastic schema > fallback. The label falls back to a name generated from the property name; the hint and the placeholder fall back to an empty string.
 
 ### Protection
 

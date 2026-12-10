@@ -66,7 +66,11 @@ Typed parameter bag carrying named arguments from scope calls.
 
 ### FormulaeExpressionInterface
 
-Marker interface for queries that support `buildFormulae()`.
+Interface for queries that build computed expressions from column lists.
+
+| Method | Description |
+|--------|-------------|
+| `buildFormulae(callable $callback, array $columns, array $params): Expression` | Passes each qualified column (real or virtual) to `$callback`, assembles the returned SQL fragments into one `Expression` with `$params` bound |
 
 ## Classes
 
