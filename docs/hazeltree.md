@@ -55,6 +55,11 @@ class Menu extends ActiveRecord implements HazeltreeInterface
         return '{{%menus}}';
     }
 
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
+
     public static function query($modelClass = null): ActiveQueryInterface
     {
         return new MenuQuery($modelClass ?? static::class);
@@ -94,11 +99,11 @@ class MenuQuery extends AbstractHazeltreeQuery
 
 ```php
 $home = new Menu();
-$home->name = 'Home';
+$home->setName('Home');
 $home->save(); // Automatically gets path '1'
 
 $blog = new Menu();
-$blog->name = 'Blog';
+$blog->setName('Blog');
 $blog->save(); // path '2'
 ```
 
@@ -106,11 +111,11 @@ $blog->save(); // path '2'
 
 ```php
 $about = new Menu();
-$about->name = 'About';
+$about->setName('About');
 $about->saveInto($home); // path '1.1'
 
 $contact = new Menu();
-$contact->name = 'Contact';
+$contact->setName('Contact');
 $contact->saveInto($home); // path '1.2'
 ```
 
@@ -118,11 +123,11 @@ $contact->saveInto($home); // path '1.2'
 
 ```php
 $services = new Menu();
-$services->name = 'Services';
+$services->setName('Services');
 $services->saveBefore($contact); // path '1.2', contact becomes '1.3'
 
 $faq = new Menu();
-$faq->name = 'FAQ';
+$faq->setName('FAQ');
 $faq->saveAfter($contact); // path '1.4'
 ```
 

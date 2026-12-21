@@ -23,7 +23,7 @@ $found = Article::query()->andWhere(['author' => 'Philippe'])->each();
 
 // Hazeltree — nested sets
 $child = new Menu();
-$child->name = 'About';
+$child->setName('About');
 $child->saveInto($homepage);
 $breadcrumb = $child->relativeQuery()->parent()->includeAncestors()->includeSelf()->each();
 ```
@@ -84,12 +84,19 @@ Based on [Dan Hazel's research (2008)](https://arxiv.org/abs/0806.3115).
 class Menu extends ActiveRecord implements HazeltreeInterface
 {
     use HazeltreeTrait;  // handles __get/__set dispatch, no MagicCompose needed
+
+    protected string $name = '';
+
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
 }
 
 // Write
-$home = new Menu(); $home->name = 'Home'; $home->save();           // path: 1
-$about = new Menu(); $about->name = 'About'; $about->saveInto($home); // path: 1.1
-$blog = new Menu(); $blog->name = 'Blog'; $blog->saveAfter($about);  // path: 1.2
+$home = new Menu(); $home->setName('Home'); $home->save();           // path: 1
+$about = new Menu(); $about->setName('About'); $about->saveInto($home); // path: 1.1
+$blog = new Menu(); $blog->setName('Blog'); $blog->saveAfter($about);  // path: 1.2
 
 // Read — one query each
 $children   = $home->relativeQuery()->children()->each();
@@ -115,7 +122,7 @@ Three layers, zero collision:
 
 | Layer | Purpose | Example |
 |-------|---------|---------|
-| **Base traits** | Prefixed methods, `protected`, no collision | `BaseElasticTrait`, `BaseHazeltreeTrait` |
+| **Base traits** | Prefixed dispatch methods (`protected`, no collision) plus the public API (`getSchema()`, `saveInto()`, ...) | `BaseElasticTrait`, `BaseHazeltreeTrait` |
 | **Composite traits** | `__get`/`__set` dispatch, one per model | `ElasticTrait`, `HazeltreeTrait`, `HazeltreeElasticTrait` |
 | **Abstract classes** | Convenience, just `use Trait` | `AbstractElasticActiveRecord`, `AbstractHazeltreeElasticQuery` |
 

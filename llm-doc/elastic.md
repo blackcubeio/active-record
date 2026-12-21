@@ -12,7 +12,7 @@
 
 - First need of a schema → `ElasticSchemaCache::preloadAllSchemas()`: every row of `elasticSchemas` in one query, kept in static memory for the process.
 - A schema changed in database is not seen until `ElasticSchemaCache::clearSchemaCache()` (or `<Model>::clearSchemaCache()`) or a new process.
-- No schema id → default schema `{"type":"object","properties":{},"required":[]}`: no elastic property.
+- No schema id → default schema `{"type": "object","properties": {},"required": []}`: no elastic property.
 - `getSchema(): ?Schema` (Swaggest); a schema that fails to parse → `null`, logged through `Injector` + `LoggerInterface` when registered.
 
 ## Property access (model with a composite trait)
