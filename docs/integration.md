@@ -65,6 +65,7 @@ $connection->getQueryBuilder()->setExpressionBuilders([
 ```php
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 use Blackcube\ActiveRecord\Elastic\ElasticTrait;
+use Yiisoft\ActiveRecord\ActiveQueryInterface;
 use Yiisoft\ActiveRecord\ActiveRecord;
 
 class Article extends ActiveRecord implements ElasticInterface
@@ -75,6 +76,11 @@ class Article extends ActiveRecord implements ElasticInterface
     protected string $title = '';
 
     public function tableName(): string { return '{{%articles}}'; }
+
+    public static function query($modelClass = null): ActiveQueryInterface
+    {
+        return new ArticleQuery($modelClass ?? static::class);
+    }
 }
 ```
 
@@ -89,6 +95,7 @@ use Blackcube\ActiveRecord\QualifyColumnTrait;
 use Blackcube\ActiveRecord\BuildFormulaeTrait;
 use Blackcube\ActiveRecord\Elastic\BaseElasticQueryTrait;
 use Blackcube\ActiveRecord\Elastic\BuildElasticFormulaeTrait;
+use Blackcube\ActiveRecord\Elastic\ElasticQueryInterface;
 use Yiisoft\ActiveRecord\ActiveQuery;
 
 class BaseArticleQuery extends ActiveQuery
@@ -113,6 +120,7 @@ Or extend `AbstractElasticQuery` which handles this for you.
 ```php
 use Blackcube\ActiveRecord\Hazeltree\HazeltreeInterface;
 use Blackcube\ActiveRecord\Hazeltree\HazeltreeTrait;
+use Yiisoft\ActiveRecord\ActiveQueryInterface;
 use Yiisoft\ActiveRecord\ActiveRecord;
 
 class Menu extends ActiveRecord implements HazeltreeInterface
@@ -152,6 +160,7 @@ For models needing both dynamic attributes and tree structure:
 use Blackcube\ActiveRecord\HazeltreeElasticTrait;
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 use Blackcube\ActiveRecord\Hazeltree\HazeltreeInterface;
+use Yiisoft\ActiveRecord\ActiveRecord;
 
 class Content extends ActiveRecord implements ElasticInterface, HazeltreeInterface
 {
@@ -176,6 +185,7 @@ For models that only need setter-first `populateProperty` without Elastic or Haz
 
 ```php
 use Blackcube\ActiveRecord\PopulatePropertyTrait;
+use Yiisoft\ActiveRecord\ActiveRecord;
 
 class SimpleModel extends ActiveRecord
 {
@@ -190,6 +200,7 @@ For models using custom composed traits with MagicCompose attributes (`#[MagicGe
 
 ```php
 use Blackcube\MagicCompose\MagicComposeActiveRecordTrait;
+use Yiisoft\ActiveRecord\ActiveRecord;
 
 class ComposedModel extends ActiveRecord
 {

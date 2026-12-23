@@ -41,6 +41,7 @@ HazeltreeQueryTrait     — composite query trait
 ```php
 use Blackcube\ActiveRecord\Hazeltree\HazeltreeInterface;
 use Blackcube\ActiveRecord\Hazeltree\HazeltreeTrait;
+use Yiisoft\ActiveRecord\ActiveQueryInterface;
 use Yiisoft\ActiveRecord\ActiveRecord;
 
 class Menu extends ActiveRecord implements HazeltreeInterface
@@ -125,6 +126,7 @@ $contact->saveInto($home); // path '1.2'
 $services = new Menu();
 $services->setName('Services');
 $services->saveBefore($contact); // path '1.2', contact becomes '1.3'
+$contact->refresh();              // reload the new path of contact
 
 $faq = new Menu();
 $faq->setName('FAQ');
@@ -214,6 +216,7 @@ For models that need both tree structure and dynamic attributes:
 use Blackcube\ActiveRecord\HazeltreeElasticTrait;
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 use Blackcube\ActiveRecord\Hazeltree\HazeltreeInterface;
+use Yiisoft\ActiveRecord\ActiveRecord;
 
 class Content extends ActiveRecord implements ElasticInterface, HazeltreeInterface
 {

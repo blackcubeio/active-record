@@ -55,9 +55,18 @@ $products = Product::query()
 JSON column + JSON Schema = dynamic attributes without EAV.
 
 ```php
+class ArticleQuery extends AbstractElasticQuery
+{
+}
+
 class Article extends ActiveRecord implements ElasticInterface
 {
     use ElasticTrait;  // handles __get/__set dispatch, no MagicCompose needed
+
+    public static function query($modelClass = null): ActiveQueryInterface
+    {
+        return new ArticleQuery($modelClass ?? static::class);
+    }
 }
 
 // Properties come from JSON Schema, not PHP class definition
@@ -81,6 +90,10 @@ Tree structure in RDBMS. Read branches in one query. Write without global renumb
 Based on [Dan Hazel's research (2008)](https://arxiv.org/abs/0806.3115).
 
 ```php
+class MenuQuery extends AbstractHazeltreeQuery
+{
+}
+
 class Menu extends ActiveRecord implements HazeltreeInterface
 {
     use HazeltreeTrait;  // handles __get/__set dispatch, no MagicCompose needed
@@ -90,6 +103,11 @@ class Menu extends ActiveRecord implements HazeltreeInterface
     public function setName(string $name): void
     {
         $this->name = $name;
+    }
+
+    public static function query($modelClass = null): ActiveQueryInterface
+    {
+        return new MenuQuery($modelClass ?? static::class);
     }
 }
 
@@ -135,6 +153,13 @@ vendor/bin/codecept run
 ```
 
 503 tests, 2882 assertions across 18 suites.
+
+## Related packages
+
+| Package | |
+|---|---|
+| [`@blackcube/active-record`](https://www.npmjs.com/package/@blackcube/active-record) ([GitHub](https://github.com/blackcubeio/nodejs-active-record)) | the same models for Node on `@blackcube/query`: scopes, Elastic and Hazeltree, MySQL and MariaDB |
+| [`@blackcube/nestjs-active-record`](https://www.npmjs.com/package/@blackcube/nestjs-active-record) ([GitHub](https://github.com/blackcubeio/nestjs-active-record)) | the validation of the Elastic properties of those models in a NestJS application, errors by property |
 
 ## Documentation
 
