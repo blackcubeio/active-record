@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -22,7 +22,7 @@ use Yiisoft\ActiveRecord\ActiveQuery;
  * Base query with column qualification and formulae support.
  * ElasticQueryTrait is added in the child class to avoid trait collision on where/andWhere/orWhere.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -36,7 +36,7 @@ class BaseTestModelQuery extends ActiveQuery
  * Query class for elastic test models.
  * Inherits qualification from BaseTestModelQuery, adds elastic virtual column support.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

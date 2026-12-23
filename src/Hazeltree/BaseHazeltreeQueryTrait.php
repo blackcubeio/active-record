@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -18,7 +18,7 @@ use Blackcube\ActiveRecord\Hazeltree\Helpers\TreeHelper;
  * This trait should be used on an ActiveQuery class that queries models using BaseHazeltreeTrait.
  * It provides a fluent API with scopes and modifiers.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
