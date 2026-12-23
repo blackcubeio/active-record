@@ -30,7 +30,7 @@ Scoped queries, elastic dynamic attributes, Hazeltree nested sets — a toolkit 
 - `yiisoft/validator ^2.6`
 - `yiisoft/event-dispatcher ^1.1`
 - `swaggest/json-schema ^0.12.43`
-- `blackcube/injector ^1.0`
+- `blackcube/injector ^2.0`
 - `psr/log ^3.0`
 
 ### Optional

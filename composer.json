@@ -37,7 +37,7 @@
     "require": {
         "ext-intl": "*",
         "php": "^8.2",
-        "blackcube/injector": "^1.0",
+        "blackcube/injector": "^2.0",
         "psr/log": "^3.0",
         "swaggest/json-schema": "^0.12.43",
         "yiisoft/active-record": "^1.1",
@@ -50,7 +50,7 @@
         "blackcube/magic-compose": "Blackcube\\MagicCompose\\MagicComposeActiveRecordTrait for models composing their own magic traits"
     },
     "require-dev": {
-        "blackcube/magic-compose": "^1.0",
+        "blackcube/magic-compose": "^2.0",
         "codeception/codeception": "^5.3",
         "codeception/module-asserts": "^3.3",
         "codeception/module-db": "^3.2",
@@ -75,7 +75,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         }
     },
     "config": {
