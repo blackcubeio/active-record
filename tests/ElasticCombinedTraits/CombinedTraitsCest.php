@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -19,7 +19,7 @@ use Blackcube\ActiveRecord\Tests\Support\Elastic\DatabaseCestTrait;
  * Integration tests for combining ElasticTrait with another trait that has magic methods.
  * This validates the "double exposition" pattern documented in magic-traits.md.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

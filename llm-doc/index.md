@@ -12,7 +12,7 @@
 | Hazeltree | `Hazeltree\HazeltreeInterface`, `Hazeltree\HazeltreeTrait` (composite), `Hazeltree\BaseHazeltreeTrait`, `Hazeltree\HazeltreeQueryInterface`, `Hazeltree\BaseHazeltreeQueryTrait`, `Hazeltree\HazeltreeQueryTrait`, `Hazeltree\Helpers\TreeHelper`, `Hazeltree\Helpers\Matrix`, `Hazeltree\Exceptions\InvalidItemConfigurationException`, `Hazeltree\Exceptions\InvalidSegmentException` |
 | Combined | `HazeltreeElasticTrait` (composite), `HazeltreeElasticQueryTrait` |
 | Abstract classes | `AbstractScopableQuery`, `AbstractElasticQuery`, `AbstractHazeltreeQuery`, `AbstractHazeltreeElasticQuery`, `AbstractElasticActiveRecord`, `AbstractHazeltreeActiveRecord`, `AbstractHazeltreeElasticActiveRecord` |
-| Requires | PHP ^8.2, `ext-intl`, `blackcube/injector` ^1.0, `psr/log` ^3.0, `swaggest/json-schema` ^0.12.43, `yiisoft/active-record` ^1.1, `yiisoft/cache` ^3.2, `yiisoft/db` ^2.1, `yiisoft/event-dispatcher` ^1.1, `yiisoft/validator` ^2.6. MySQL/MariaDB (`JSON_VALUE()`). |
+| Requires | PHP ^8.2, `ext-intl`, `blackcube/injector` ^2.0, `psr/log` ^3.0, `swaggest/json-schema` ^0.12.43, `yiisoft/active-record` ^1.1, `yiisoft/cache` ^3.2, `yiisoft/db` ^2.1, `yiisoft/event-dispatcher` ^1.1, `yiisoft/validator` ^2.6. MySQL/MariaDB (`JSON_VALUE()`). |
 | Yii config | No config-plugin. |
 | License | BSD-3-Clause |
 

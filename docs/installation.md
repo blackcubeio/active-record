@@ -9,7 +9,7 @@ composer require blackcube/active-record
 - PHP 8.2+
 - ext-intl
 - MySQL/MariaDB (for JSON column support and tree queries)
-- `blackcube/injector ^1.0`
+- `blackcube/injector ^2.0`
 - `psr/log ^3.0`
 - `yiisoft/active-record ^1.1`
 - `yiisoft/db ^2.1`

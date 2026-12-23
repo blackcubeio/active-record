@@ -15,7 +15,7 @@ Scoped queries, elastic dynamic attributes, Hazeltree nested sets — a toolkit 
 
 **Scopes are named.** `->active()` not `->andWhere(['active' => true])`.
 
-**Elastic stores JSON.** You manipulate PHP properties. Validation is automatic. Queries are transparent.
+**Elastic stores JSON.** You manipulate PHP properties. Validation rules are built from the JSON Schema (`ElasticRulesManager`); running the validation is up to you. Queries are transparent.
 
 **Hazeltree reads branches in one query.** Writes only touch siblings. No cache needed.
 
@@ -25,11 +25,13 @@ Scoped queries, elastic dynamic attributes, Hazeltree nested sets — a toolkit 
 - ext-intl
 - MySQL/MariaDB (for JSON column support and tree queries)
 - `yiisoft/active-record ^1.1`
-- `yiisoft/db ^2.0`
+- `yiisoft/db ^2.1`
 - `yiisoft/cache ^3.2`
 - `yiisoft/validator ^2.6`
 - `yiisoft/event-dispatcher ^1.1`
 - `swaggest/json-schema ^0.12.43`
+- `blackcube/injector ^2.0`
+- `psr/log ^3.0`
 
 ### Optional
 
