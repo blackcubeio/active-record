@@ -160,6 +160,7 @@ vendor/bin/codecept run
 |---|---|
 | [`@blackcube/active-record`](https://www.npmjs.com/package/@blackcube/active-record) ([GitHub](https://github.com/blackcubeio/nodejs-active-record)) | the same models for Node on `@blackcube/query`: scopes, Elastic and Hazeltree, MySQL and MariaDB |
 | [`@blackcube/nestjs-active-record`](https://www.npmjs.com/package/@blackcube/nestjs-active-record) ([GitHub](https://github.com/blackcubeio/nestjs-active-record)) | the validation of the Elastic properties of those models in a NestJS application, errors by property |
+| [`blackcube-hazeltree`](https://crates.io/crates/blackcube-hazeltree) ([GitHub](https://github.com/blackcubeio/rust-hazeltree)) | the Hazeltree alone, for Rust |
 
 ## Documentation
 
